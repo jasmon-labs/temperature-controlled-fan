@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="900" viewBox="0 0 1500 900">
+<defs><marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#475569"/></marker></defs>
+<style>
+.bg{fill:#fff} .heading{font:700 32px Arial;fill:#0f172a} .kicker{font:16px Arial;fill:#64748b}
+.title{font:700 22px Arial;fill:#0f172a} .sub{font:16px Arial;fill:#475569}
+.label{font:14px Arial;fill:#334155} .wire{fill:none;stroke:#475569;stroke-width:3}
+.note{font:700 16px Arial;fill:#9a3412} .small{font:15px Arial;fill:#475569}
+</style><rect class="bg" width="100%" height="100%"/>
+<text x="60" y="65" class="heading">TEMPERATURE-CONTROLLED FAN | SYSTEM OVERVIEW</text>
+<text x="60" y="95" class="kicker">AT89C51 + LM35 + ADC0804 + 16x2 LCD + MOSFET fan driver</text>
+<rect x="70" y="180" width="220" height="130" rx="16" fill="#f7f9fc" stroke="#334155" stroke-width="2"/>
+<text x="180.0" y="222" text-anchor="middle" class="title">LM35 SENSOR</text>
+<text x="180.0" y="256" text-anchor="middle" class="sub">10 mV / °C nominal</text>
+<rect x="390" y="180" width="230" height="130" rx="16" fill="#f7f9fc" stroke="#334155" stroke-width="2"/>
+<text x="505.0" y="222" text-anchor="middle" class="title">ADC0804</text>
+<text x="505.0" y="256" text-anchor="middle" class="sub">8-bit conversion</text>
+<rect x="740" y="180" width="250" height="130" rx="16" fill="#f7f9fc" stroke="#334155" stroke-width="2"/>
+<text x="865.0" y="222" text-anchor="middle" class="title">AT89C51</text>
+<text x="865.0" y="256" text-anchor="middle" class="sub">8051 controller</text>
+<rect x="1120" y="150" width="280" height="130" rx="16" fill="#f7f9fc" stroke="#334155" stroke-width="2"/>
+<text x="1260.0" y="192" text-anchor="middle" class="title">16x2 LCD</text>
+<text x="1260.0" y="226" text-anchor="middle" class="sub">Temperature display</text>
+<rect x="1120" y="360" width="280" height="130" rx="16" fill="#fff7ed" stroke="#c2410c" stroke-width="2"/>
+<text x="1260.0" y="402" text-anchor="middle" class="title">MOSFET DRIVER</text>
+<text x="1260.0" y="436" text-anchor="middle" class="sub">IRFZ44N + gate network</text>
+<rect x="1120" y="570" width="280" height="130" rx="16" fill="#f7f9fc" stroke="#334155" stroke-width="2"/>
+<text x="1260.0" y="612" text-anchor="middle" class="title">DC COOLING FAN</text>
+<text x="1260.0" y="646" text-anchor="middle" class="sub">Separate rated supply</text>
+<path d="M290,245 L390,245" class="wire" marker-end="url(#arr)"/>
+<text x="340.0" y="233.0" text-anchor="middle" class="label">Analog voltage</text>
+<path d="M620,245 L740,245" class="wire" marker-end="url(#arr)"/>
+<text x="680.0" y="233.0" text-anchor="middle" class="label">8-bit data + control</text>
+<path d="M990,215 L1120,215" class="wire" marker-end="url(#arr)"/>
+<text x="1055.0" y="203.0" text-anchor="middle" class="label">LCD bus</text>
+<path d="M990,275 L1120,425" class="wire" marker-end="url(#arr)"/>
+<text x="1055.0" y="338.0" text-anchor="middle" class="label">PWM-style output</text>
+<path d="M1260,490 L1260,570" class="wire" marker-end="url(#arr)"/>
+<text x="1260.0" y="518.0" text-anchor="middle" class="label">Switched current</text>
+<rect x="70" y="520" width="250" height="120" rx="16" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+<text x="195.0" y="562" text-anchor="middle" class="title">POWER INPUT</text>
+<text x="195.0" y="596" text-anchor="middle" class="sub">7-12V DC -&gt; 7805 -&gt; +5V</text>
+<path d="M195,520 L195,310" class="wire" marker-end="url(#arr)"/>
+<text x="195.0" y="403.0" text-anchor="middle" class="label">Logic supply</text>
+<text x="70" y="760" class="note">Engineering checks before fabrication</text>
+<text x="70" y="790" class="small">1. IRFZ44N is not guaranteed fully enhanced by a 5 V GPIO drive.</text>
+<text x="70" y="815" class="small">2. Fan supply must support startup/run current; connect supply negative to logic GND.</text>
+<text x="70" y="840" class="small">3. Check fan type before adding a flyback diode; brushless fans may include internal drivers.</text>
+<text x="70" y="865" class="small">4. Port 0 requires external pull-ups; eight 10k pull-ups are included in the schematic.</text>
+</svg>
