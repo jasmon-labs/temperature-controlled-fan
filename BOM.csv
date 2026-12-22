@@ -1,0 +1,24 @@
+Reference,Quantity,Value / Part,Description,Footprint,Status / Notes
+U1,1,7805 / L7805,5 V linear regulator,TBD,Verify exact package and thermal design
+U2,1,LM35,Analog temperature sensor,TBD,Verify exact package and pin orientation
+U3,1,ADC0804,8-bit ADC,TBD,Verify package and reference configuration
+U4,1,AT89C51,8051-family microcontroller,TBD,Verify exact device variant and package
+DS1,1,16x2 LCD,Character LCD module,TBD,Verify pinout and backlight circuit
+Q1,1,IRLZ44N,Logic-level N-channel MOSFET,TBD,Verify manufacturer and RDS(on) at actual VGS
+M1,1,DC fan,DC fan load,TBD,Voltage/current not yet specified
+Y1,1,11.0592 MHz,Crystal resonator,TBD,Verify load capacitance
+C1 C2,2,22 pF,Crystal load capacitors,TBD,Verify against crystal datasheet
+R1,1,10 kOhm,MOSFET gate pull-down,TBD,Value from schematic label
+R2,1,330 Ohm,MOSFET gate series resistor,TBD,Value from schematic label
+R3,1,10 kOhm,ADC clock resistor,TBD,Value from schematic label
+C3,1,150 pF,ADC clock capacitor,TBD,Value from schematic label
+C4,1,100 nF,Logic decoupling capacitor,TBD,Add local decoupling per IC
+C5,1,10 uF,Regulator bulk capacitor,TBD,Verify voltage rating and regulator requirements
+J1,1,2-pin DC input connector,Main DC input connector,TBD,Connector current and voltage rating TBD
+J2,1,2-pin fan connector,Fan supply connector,TBD,Connector current and voltage rating TBD
+R4-R11,8,10 kOhm,AT89C51 Port 0 pull-ups,TBD,Confirm exact MCU variant
+R12,1,10 kOhm,Reset network resistor,TBD,Verify reset circuit topology and timing
+C6,1,10 uF,Reset network capacitor,TBD,Verify polarity and reset timing
+R13,1,10 kOhm,LCD contrast network resistor,TBD,Check module V0 requirements
+R14,1,1 kOhm,LCD contrast network resistor,TBD,Check module V0 requirements
+R15,1,220 Ohm,LCD backlight resistor,TBD,Check whether LCD module includes onboard resistor
