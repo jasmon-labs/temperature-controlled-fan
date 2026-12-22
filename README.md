@@ -1,87 +1,44 @@
-# Temperature-Controlled Fan
+# Temperature-Controlled Fan | KiCad 10 project
 
-A KiCad-based embedded hardware design for temperature monitoring and automatic DC fan control. The current schematic uses an **LM35 temperature sensor**, **ADC0804**, **AT89C51 microcontroller**, **16×2 character LCD**, and an **IRLZ44N logic-level MOSFET** as the intended fan switch.
+Target environment: macOS, Python 3.11, KiCad 10.
 
-> **Status: design-stage.** The repository contains a native schematic and supporting engineering documentation. ERC/DRC, firmware operation, PCB fabrication, and physical testing have not been verified. This is not a fabrication-ready release.
+## Generate
 
-## System overview
-
-![System block diagram](temperature_fan_system_overview.svg)
-
-1. The LM35 generates an analogue voltage nominally proportional to temperature (10 mV/°C).
-2. The ADC0804 converts the sensor voltage into an 8-bit digital value.
-3. The AT89C51 is intended to read the ADC, calculate temperature, and determine the fan state.
-4. A 16×2 LCD is intended to display temperature and operating status.
-5. An IRLZ44N N-channel MOSFET is shown as the low-side fan switch.
-
-## Hardware in the current schematic
-
-| Reference | Part / value | Function |
-|---|---|---|
-| U1 | 7805 / L7805 | 5 V logic regulation |
-| U2 | LM35 | Temperature sensing |
-| U3 | ADC0804 | 8-bit analogue-to-digital conversion |
-| U4 | AT89C51 | Embedded controller |
-| DS1 | 16×2 LCD | Local display |
-| Q1 | IRLZ44N | Intended fan power switch |
-| M1 | DC fan | Controlled load |
-| Y1 | 11.0592 MHz crystal | MCU clock |
-| R3, C3 | 10 kΩ, 150 pF | ADC clock network |
-
-See [BOM.csv](BOM.csv) for the schematic-derived component list. Footprints and some electrical ratings remain to be confirmed.
-
-## Repository structure
-
-```text
-.
-├── temperature_controlled_fan.kicad_sch
-├── temperature_fan_system_overview.svg
-├── BOM.csv
-├── docs/
-│   ├── architecture.md
-│   ├── system-design.md
-│   ├── component-selection.md
-│   ├── calculations.md
-│   ├── validation-status.md
-│   └── validation.md
-├── CONNECTIVITY_HOTFIX.md
-├── PROJECT_STATUS.md
-└── REVISION_NOTES.md
+```bash
+cd temperature_fan_kicad
+source .venv/bin/activate
+python generate_temperature_fan.py
 ```
 
-## Engineering documentation
+The generator registers the project-local symbols in `symbols/`, preflights every requested symbol, places components, and attaches named local labels to component pins to establish electrical nets. It checks representative pin-to-pin connectivity for each multi-pin net before saving.
 
-- [System design](docs/system-design.md): functional blocks, intended operating sequence, design assumptions and open decisions.
-- [Component selection](docs/component-selection.md): component roles, selection rationale and datasheet checks.
-- [Design calculations](docs/calculations.md): LM35 scaling, ADC quantisation, ADC clock estimate, regulator dissipation and MOSFET considerations.
-- [Validation plan](docs/validation.md): ERC/netlist, electrical, PCB, firmware and bench-test checklist.
-- [Validation status](docs/validation-status.md): current evidence versus pending verification.
-- [Bill of materials](BOM.csv): references and schematic-labelled values, with unknown footprints/ratings marked TBD.
+Outputs:
+- `temperature_fan_system_overview.svg`: system-level block diagram.
+- `temperature_controlled_fan.kicad_sch`: editable schematic with component placement and named electrical nets.
 
-## Important engineering limitations
+## Included circuit additions
 
-- With ADC0804 VREF/2 left open, the nominal full-scale span is approximately 5 V. Combined with the LM35's 10 mV/°C scale, the nominal quantisation step is approximately **1.95 °C/count**. See the calculations document.
-- A smaller ADC reference span could improve resolution over a restricted temperature range, but it is not the configuration currently documented in the schematic.
-- The MOSFET label is IRLZ44N. Verify the exact manufacturer's RDS(on) at the actual gate-source voltage. Do not treat IRLZ44N and IRFZ44N as interchangeable.
-- Fan voltage/current, startup current, regulator load, MOSFET thermal margin, LCD backlight requirements and exact footprints are not yet validated.
-- The repository currently does not evidence a native PCB layout, firmware source, ERC/DRC reports, simulation, or physical test results.
+- Eight 10k pull-ups for AT89C51 Port 0 (open-drain GPIO).
+- 10k reset pull-down and 10uF power-on reset capacitor.
+- ADC0804 10k/150pF clock network.
+- LCD fixed contrast divider and 220R backlight resistor.
+- 7805 logic supply and separate fan-supply connector with common ground.
 
-## Validation before build
+## Important status
 
-1. Open the schematic in KiCad and run ERC.
-2. Export and inspect the netlist, verifying pin-level connectivity against datasheets.
-3. Confirm the exact part variants, packages, footprints and pin numbering.
-4. Complete regulator, fan-driver, transient-protection and thermal calculations.
-5. Add the native PCB file, assign footprints and run DRC.
-6. Add firmware, reproducible build instructions and dated bench-test results.
+**Design-stage only, not fabrication-ready.** This revision's new net-label wiring logic has not yet been rerun in the user's local KiCad environment. Open the generated schematic in KiCad, inspect the net labels and pin mappings, run ERC, and verify all footprints and exact part variants before PCB work.
 
-Do not describe the design as working, tested, accurate, or fabrication-ready until the corresponding evidence is committed.
+Engineering cautions:
+- IRFZ44N is not guaranteed fully enhanced from a 5V GPIO. Consider a logic-level MOSFET or gate driver.
+- Fan supply must match rated voltage and startup current. Share a common ground with logic, but route fan current appropriately.
+- Check the fan datasheet before adding a flyback diode; many brushless fans include internal driver electronics.
+- Verify ADC0804 reference/clock and all control pins, LCD pinout, reset timing, crystal load capacitors, symbol pin electrical types, and footprints.
+- Confirm the selected LM35 package pinout against the actual sensor variant.
 
-## Tools
+## Project contents
 
-- KiCad for schematic capture and PCB design
-- AT89C51-compatible development toolchain (firmware not yet included)
-
-## Author
-
-**Jasmon Chowdhury** · [@jasmon-labs](https://github.com/jasmon-labs)
+- `generate_temperature_fan.py`: generator.
+- `symbols/TempFan_Custom.kicad_sym`: three-pin LM35 symbol.
+- `symbols/ADC0804.kicad_sym`: ADC0804 DIP-20 symbol.
+- `symbols/AT89C51.kicad_sym`: AT89C51 DIP-40 symbol.
+- `temperature_controlled_fan_previous_scaffold.kicad_sch`: previous scaffold backup.

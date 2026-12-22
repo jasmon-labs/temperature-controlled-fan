@@ -38,12 +38,11 @@
 <text x="1260.0" y="518.0" text-anchor="middle" class="label">Switched current</text>
 <rect x="70" y="520" width="250" height="120" rx="16" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
 <text x="195.0" y="562" text-anchor="middle" class="title">POWER INPUT</text>
-<text x="195.0" y="596" text-anchor="middle" class="sub">7-12V DC -&gt; 7805 -&gt; +5V</text>
+<text x="195.0" y="596" text-anchor="middle" class="sub">DC input -&gt; 7805 -&gt; +5V</text>
 <path d="M195,520 L195,310" class="wire" marker-end="url(#arr)"/>
 <text x="195.0" y="403.0" text-anchor="middle" class="label">Logic supply</text>
 <text x="70" y="760" class="note">Engineering checks before fabrication</text>
 <text x="70" y="790" class="small">1. IRFZ44N is not guaranteed fully enhanced by a 5 V GPIO drive.</text>
 <text x="70" y="815" class="small">2. Fan supply must support startup/run current; connect supply negative to logic GND.</text>
 <text x="70" y="840" class="small">3. Check fan type before adding a flyback diode; brushless fans may include internal drivers.</text>
-<text x="70" y="865" class="small">4. Port 0 requires external pull-ups; eight 10k pull-ups are included in the schematic.</text>
 </svg>
