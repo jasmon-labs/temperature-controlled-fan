@@ -5,39 +5,44 @@
 ```text
 LM35 temperature sensor
         |
-        | analogue voltage
+        | analogue voltage (nominally 10 mV/°C)
         v
 ADC0804 converter
         |
-        | digital output
+        | 8-bit parallel data + control
         v
 AT89C51 microcontroller
    |                 |
-   |                 +----> 16×2 LCD
+   |                 +----> 16×2 character LCD
    |
-   +----> MOSFET gate-control signal
-                 |
-                 v
-             DC fan
+   +----> gate resistor / IRLZ44N MOSFET
+                         |
+                         v
+                       DC fan
 ```
+
+The current schematic also includes an L7805 5 V regulator, an 11.0592 MHz crystal network, reset components, ADC clock components, Port 0 pull-ups, and separate input/fan connectors.
 
 ## Subsystem responsibilities
 
 ### Temperature sensing
-The LM35 is the intended analogue temperature source. Its output must be conditioned and connected within the ADC0804 input range. The final design should document the scaling used to convert ADC counts into degrees Celsius.
+The LM35 is the intended analogue temperature source. Its nominal scale factor is 10 mV/°C. The physical package orientation and exact pinout must be checked against the selected manufacturer's datasheet.
 
 ### Analogue-to-digital conversion
-The ADC0804 provides the digital measurement to the AT89C51. The final schematic and firmware documentation must identify the data-bus connections and conversion/read control signals. Exact pin mapping should be taken from the validated KiCad schematic, not inferred from this overview.
+The ADC0804 converts the sensor voltage into an 8-bit value. The current schematic notes leave VREF/2 open, giving a nominal 5 V full-scale span and approximately 1.95 °C per count with the LM35. See [calculations.md](calculations.md). The ADC data bus and control sequence must be checked against the exported netlist and datasheet.
 
 ### Control logic
-The AT89C51 is responsible for reading the converted temperature and deciding the fan state. The threshold, hysteresis, sampling interval, and any speed-control strategy should be specified in the firmware documentation before implementation is considered complete.
+The AT89C51 is intended to read the ADC result and decide the fan state. Threshold, hysteresis, sampling interval, fault handling and firmware implementation are not yet included. A hysteresis band is recommended to avoid rapid switching near the threshold.
 
 ### Fan power stage
-The IRFZ44N is intended to switch the fan load. The final circuit must verify gate-drive voltage, current and thermal margins, supply compatibility, and appropriate inductive-load transient protection. A logic-level drive assumption must not be made without checking the actual gate voltage and device operating conditions.
+The current schematic labels Q1 as an **IRLZ44N logic-level N-channel MOSFET**, not IRFZ44N. It is intended for low-side fan switching. Verify the exact manufacturer's RDS(on) at the actual gate-source voltage, fan running/startup current, thermal margin, grounding and transient suppression before applying power.
 
 ### Display
-The 16×2 LCD is intended to present temperature and/or operating status. Its interface mode and exact AT89C51 pin allocation remain to be documented from the implemented design.
+The 16×2 LCD is intended to present temperature and operating status. The schematic labels RS, RW, E, D0–D7, contrast and backlight nets. Confirm the exact module pinout, interface mode, contrast requirements and backlight current.
+
+### Power
+An L7805 is shown for the nominal 5 V logic rail. The input connector is labelled 7–12 V, while the fan has a separate supply connector. Calculate the regulator's worst-case dissipation from the actual load current and input voltage. Verify connector ratings, polarity protection, decoupling and the relationship between logic and fan grounds.
 
 ## Design traceability
 
-The architecture is a functional overview, not a pin-level wiring specification. Pin assignments, net names, component values, footprints, and power connections must be traceable to the native KiCad schematic and checked before fabrication.
+This is a functional overview, not a pin-level wiring specification. Use the native `temperature_controlled_fan.kicad_sch` and an exported netlist to verify every pin assignment and net. The design has not been independently confirmed by ERC, DRC, simulation or bench testing. See [validation.md](validation.md).
